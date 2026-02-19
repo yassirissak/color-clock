@@ -25,24 +25,3 @@ npm run dev
 
 Open the local URL shown in your terminal (typically `http://localhost:5173`).
 
-## Notes for new developers
-
-- The clock state is stored in `App.jsx` with `useState`.
-- A `setInterval` inside `useEffect` updates the time every second.
-- The `format` function from `date-fns` renders a readable date-time string.
-
-## Version control
-
-If this folder is not yet a Git repository:
-
-```bash
-git init
-git add .
-git commit -m "Create React clock app with date-fns formatting"
-```
-
-Example meaningful commit messages:
-
-- `Build live clock component with date-fns`
-- `Style clock card with gradient background`
-- `Document setup and project structure in README`

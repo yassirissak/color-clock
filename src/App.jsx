@@ -3,24 +3,25 @@ import { format } from 'date-fns'
 import './App.css'
 
 function App() {
-  // Store the current time and refresh it every second.
-  const [now, setNow] = useState(new Date())
+  // Keep track of the current date/time.
+  const [currentTime, setCurrentTime] = useState(new Date())
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setNow(new Date())
+    // Update every second so the clock stays live.
+    const clockTimer = setInterval(() => {
+      setCurrentTime(new Date())
     }, 1000)
 
-    return () => clearInterval(timer)
+    return () => clearInterval(clockTimer)
   }, [])
 
   return (
-    <main className="clock-page">
-      <section className="clock-card" aria-live="polite">
-        <p className="clock-label">Current Date & Time</p>
-        <p className="clock-time">{format(now, 'EEEE, MMMM d, yyyy h:mm:ss a')}</p>
-      </section>
-    </main>
+    <div className="app">
+      <h1> THEE CLOCK</h1>
+      <p className="time-text">
+        {format(currentTime, 'MM/dd/yyyy hh:mm:ss a')}
+      </p>
+    </div>
   )
 }
 
